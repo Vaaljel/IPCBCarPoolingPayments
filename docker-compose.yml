@@ -1,0 +1,30 @@
+version: "3.8"
+
+services:
+  trips-db:
+    image: postgres:16
+    container_name: carpooling_trips_db
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin_password
+      POSTGRES_DB: carpooling_trips
+    ports:
+      - "5442:5432"
+    volumes:
+      - trips_pgdata:/var/lib/postgresql/data
+
+  payments-db:
+    image: postgres:16
+    container_name: carpooling_payments_db
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin_password
+      POSTGRES_DB: carpooling_payments
+    ports:
+      - "5443:5432"
+    volumes:
+      - payments_pgdata:/var/lib/postgresql/data
+
+volumes:
+  trips_pgdata:
+  payments_pgdata:
